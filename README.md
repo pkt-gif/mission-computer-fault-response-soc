@@ -1,60 +1,34 @@
-<p align="center">
-  <img src="./assets/repo-banner.svg" alt="Mission Computer Fault-Response SoC" width="100%">
-</p>
+# Mission Computer Fault-Response SoC
 
-<div align="center">
+`3인 팀` · `2026.08.10 완료` · `교육용 프로토타입`
 
-`TEAM OF 3` · `COMPLETED 2026.08.10` · `EDUCATIONAL PROTOTYPE`
+3개 하위 장치의 Heartbeat와 오류를 FPGA Custom IP가 병렬 감시하고, 고장 수준에 따라 `NORMAL / WARNING / DEGRADED / SAFE_MODE`로 전환하는 Basys 3 기반 HW/SW Co-design 프로젝트입니다. 고장 판단과 출력 격리는 FPGA에서 수행하고, MicroBlaze V와 PC Dashboard는 설정·관찰·기록을 담당합니다.
 
-### FPGA는 고장을 판단하고 출력을 차단하며, 펌웨어는 설정·관찰·기록을 담당합니다.
+**Stack** · `Basys 3` `MicroBlaze V` `Verilog HDL` `AXI4-Lite` `Vitis C` `PySide6`
 
-3개 하위 장치의 Heartbeat와 오류를 FPGA Custom IP가 병렬 감시하고,<br>
-고장 중요도와 지속시간에 따라 `NORMAL / WARNING / DEGRADED / SAFE_MODE`로 전환하는<br>
-**Basys 3 기반 HW/SW Co-design 프로젝트**입니다.
+[Demo ▶](https://www.youtube.com/watch?v=G8UkcHLjhrM) · [Architecture](./docs/architecture.md) · [Verification](./docs/verification.md) · [Dashboard](./dashboard)
 
-<a href="https://www.youtube.com/watch?v=G8UkcHLjhrM"><img src="https://img.shields.io/badge/Demo-Watch_on_YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="Demo video"></a>
-<a href="./docs/verification.md"><img src="https://img.shields.io/badge/RTL-4%2C533_checks_%2F_0_errors-0F766E?style=flat-square" alt="RTL verification"></a>
-<a href="./dashboard"><img src="https://img.shields.io/badge/Dashboard-202_tests_passed-2563EB?style=flat-square" alt="Dashboard tests"></a>
+> 고장 감시·출력 격리 원리를 검증한 교육용 프로토타입이며, 실제 안전 인증 제품이 아닙니다.
 
-</div>
-
-> 이 프로젝트는 고장 감시·출력 격리 원리를 검증하기 위한 교육용 프로토타입입니다. 실제 항공·군용 시스템이나 안전 인증 제품이 아닙니다.
-
-<p align="center">
-  <a href="https://www.youtube.com/watch?v=G8UkcHLjhrM">
-    <img src="https://img.youtube.com/vi/G8UkcHLjhrM/hqdefault.jpg" alt="Mission Computer Fault-Response SoC demo" width="620">
-  </a>
-</p>
-
-<p align="center">
-  영상 이미지를 누르면 실제 Fault Injection · 출력 격리 · SAFE_MODE · Manual Recovery 시연을 볼 수 있습니다.
-</p>
-
----
-
-## System at a glance
+## Architecture
 
 | MONITOR | CLASSIFY | RESPOND | OBSERVE |
 |:---:|:---:|:---:|:---:|
 | `Heartbeat ×3`<br>`Timeout` | `Severity`<br>`Persistence` | `4-State FSM`<br>`Output Gate` | `IRQ` `UART`<br>`PC Dashboard` |
-
-```text
-heartbeat[2:0]
-      │
-      ▼
-Heartbeat Monitor ── timeout ──▶ Fault Manager ── level/device/code ──▶ Safety Controller
-                                      ▲                                      │
-                              error / critical                      output_enable[2:0]
-                                                                             │
-                                                                             ▼
-                                                                      Device Output Gate
-```
 
 런타임 고장 분류와 출력 차단은 MicroBlaze를 거치지 않는 FPGA 직접 연결 경로에서 수행합니다. MicroBlaze V와 PC Dashboard는 AXI4-Lite 설정, Fault Injection, IRQ 처리, UART 상태 전송과 로그 저장을 담당합니다.
 
 <p align="center">
   <img src="./assets/system-architecture.svg" alt="Mission SoC system architecture" width="100%">
 </p>
+
+### Demo
+
+<a href="https://www.youtube.com/watch?v=G8UkcHLjhrM">
+  <img src="https://img.youtube.com/vi/G8UkcHLjhrM/hqdefault.jpg" alt="Mission Computer Fault-Response SoC demo" width="440">
+</a>
+
+Fault Injection부터 출력 격리, `SAFE_MODE`, Manual Recovery까지 확인할 수 있습니다.
 
 ---
 
