@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">Mission Computer Fault-Response SoC</title>
+  <desc id="desc">A dark technical banner showing Heartbeat Monitor, Fault Manager, and Safety Controller custom IP connected as a hardware fault-response path.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071B20"/>
+      <stop offset="0.58" stop-color="#0A2730"/>
+      <stop offset="1" stop-color="#13263D"/>
+    </linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0V30" fill="none" stroke="#67E8F9" stroke-opacity="0.05"/>
+    </pattern>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="360" rx="26" fill="url(#bg)"/>
+  <rect width="1200" height="360" rx="26" fill="url(#grid)"/>
+  <path d="M0 310H564L604 270H720" fill="none" stroke="#2DD4BF" stroke-opacity="0.14" stroke-width="2"/>
+  <path d="M1200 48H1110L1070 88H944" fill="none" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="2"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="70" y="64" fill="#67E8F9" font-size="16" font-weight="700" letter-spacing="2.6">BASYS 3 · MICROBLAZE V · AXI4-LITE</text>
+    <rect x="70" y="82" width="84" height="4" rx="2" fill="#2DD4BF"/>
+    <text x="70" y="151" fill="#F8FAFC" font-size="52" font-weight="800" letter-spacing="0.5">MISSION COMPUTER</text>
+    <text x="70" y="213" fill="#F8FAFC" font-size="52" font-weight="800" letter-spacing="0.5">FAULT-RESPONSE SoC</text>
+    <text x="72" y="257" fill="#A5F3FC" font-size="17" font-weight="650" letter-spacing="1.7">MONITOR · CLASSIFY · ISOLATE · RECOVER</text>
+    <text x="72" y="315" fill="#94A3B8" font-size="13" letter-spacing="1.2">PARK KITAE · SAFETY CONTROLLER IP · TEAM INTEGRATION</text>
+  </g>
+
+  <g transform="translate(708 73)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <rect x="0" y="0" width="422" height="214" rx="20" fill="#071B24" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="2"/>
+
+    <g font-size="11" font-weight="700" text-anchor="middle">
+      <rect x="24" y="42" width="105" height="70" rx="12" fill="#0B2C2F" stroke="#2DD4BF" stroke-width="1.7"/>
+      <text x="76.5" y="70" fill="#99F6E4">HEARTBEAT</text>
+      <text x="76.5" y="90" fill="#94A3B8">MONITOR</text>
+
+      <rect x="159" y="42" width="105" height="70" rx="12" fill="#332813" stroke="#F59E0B" stroke-width="1.7"/>
+      <text x="211.5" y="70" fill="#FDE68A">FAULT</text>
+      <text x="211.5" y="90" fill="#94A3B8">MANAGER</text>
+
+      <rect x="294" y="42" width="105" height="70" rx="12" fill="#351A23" stroke="#FB7185" stroke-width="1.7"/>
+      <text x="346.5" y="70" fill="#FECDD3">SAFETY</text>
+      <text x="346.5" y="90" fill="#94A3B8">CONTROLLER</text>
+    </g>
+
+    <path d="M129 77H154" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M264 77H289" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+    <circle cx="76" cy="31" r="4" fill="#5EEAD4" filter="url(#glow)"/>
+    <circle cx="211" cy="31" r="4" fill="#FBBF24"/>
+    <circle cx="346" cy="31" r="4" fill="#FB7185" filter="url(#glow)"/>
+
+    <g font-size="10.5" font-weight="700" text-anchor="middle">
+      <rect x="24" y="147" width="82" height="30" rx="15" fill="#123A39"/><text x="65" y="166" fill="#99F6E4">NORMAL</text>
+      <rect x="121" y="147" width="82" height="30" rx="15" fill="#3B3319"/><text x="162" y="166" fill="#FDE68A">WARNING</text>
+      <rect x="218" y="147" width="82" height="30" rx="15" fill="#352819"/><text x="259" y="166" fill="#FDBA74">DEGRADED</text>
+      <rect x="315" y="147" width="84" height="30" rx="15" fill="#3B1C29"/><text x="357" y="166" fill="#FECDD3">SAFE MODE</text>
+    </g>
+    <text x="211" y="201" text-anchor="middle" fill="#64748B" font-size="10.5" letter-spacing="1">FPGA SAFETY PATH · CPU-INDEPENDENT RESPONSE</text>
+  </g>
+</svg>

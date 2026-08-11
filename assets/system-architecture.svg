@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#182231"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#315DFF"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EF4056"/>
+    </marker>
+    <style>
+      .kr { font-family: "Noto Sans CJK KR", "Noto Sans KR", sans-serif; fill: #121B2B; }
+      .title { font-size: 42px; font-weight: 800; letter-spacing: -1.4px; }
+      .subtitle { font-size: 18px; font-weight: 500; fill: #5B6575; }
+      .section { font-size: 14px; font-weight: 800; letter-spacing: 1.4px; fill: #315DFF; }
+      .box-title { font-size: 19px; font-weight: 800; }
+      .box-sub { font-size: 12px; font-weight: 600; fill: #596273; }
+      .small { font-size: 12px; font-weight: 600; fill: #596273; }
+      .tiny { font-size: 10.5px; font-weight: 600; fill: #596273; }
+      .signal { font-size: 10.5px; font-weight: 650; fill: #354052; }
+      .label { font-size: 12px; font-weight: 750; }
+      .mono { font-family: "Noto Sans Mono CJK KR", "Noto Sans Mono", monospace; }
+      .dark-line { fill: none; stroke: #182231; stroke-width: 1.8; marker-end: url(#arrow-dark); }
+      .blue-line { fill: none; stroke: #315DFF; stroke-width: 2; marker-end: url(#arrow-blue); }
+      .red-line { fill: none; stroke: #EF4056; stroke-width: 2; marker-end: url(#arrow-red); }
+      .thin-rule { stroke: #D9DEE6; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#F8F7F3"/>
+
+  <text x="62" y="73" class="kr title">전체 시스템 아키텍처</text>
+  <text x="64" y="111" class="kr subtitle">PC GUI 입력부터 Hardware Safety Path와 상태 출력까지의 통합 구조</text>
+
+  <!-- FPGA boundary -->
+  <rect x="232" y="142" width="1120" height="676" rx="15" fill="none" stroke="#BAC2CE" stroke-width="1.5"/>
+  <rect x="718" y="130" width="150" height="25" rx="4" fill="#182B55"/>
+  <text x="793" y="148" text-anchor="middle" class="kr label" fill="#FFFFFF" style="fill:#FFFFFF">FPGA · Basys3</text>
+
+  <!-- PC GUI -->
+  <rect x="36" y="188" width="160" height="116" rx="10" fill="#FFFFFF" stroke="#315DFF" stroke-width="1.8"/>
+  <text x="116" y="220" text-anchor="middle" class="kr box-title" fill="#193B8F" style="fill:#193B8F">PC GUI</text>
+  <text x="116" y="247" text-anchor="middle" class="kr box-sub">상태 모니터링</text>
+  <text x="116" y="269" text-anchor="middle" class="kr box-sub">Fault Injection · 설정</text>
+  <text x="116" y="291" text-anchor="middle" class="kr box-sub">복구 · 로그 저장</text>
+
+  <!-- Software plane -->
+  <text x="262" y="179" class="kr section">소프트웨어 제어 경로</text>
+  <rect x="270" y="200" width="174" height="72" rx="8" fill="#F2F5FF" stroke="#315DFF" stroke-width="1.7"/>
+  <text x="357" y="231" text-anchor="middle" class="kr box-title">AXI UARTLite</text>
+  <text x="357" y="253" text-anchor="middle" class="kr box-sub">USB Serial · 9600 bps</text>
+
+  <path d="M196 236 H270" class="dark-line"/>
+  <path d="M270 250 H196" class="dark-line"/>
+  <text x="233" y="222" text-anchor="middle" class="kr tiny">명령 / ACK</text>
+  <text x="233" y="270" text-anchor="middle" class="kr tiny">상태 / 이벤트</text>
+
+  <rect x="612" y="188" width="238" height="94" rx="9" fill="#EFF3FF" stroke="#315DFF" stroke-width="1.8"/>
+  <text x="731" y="224" text-anchor="middle" class="kr box-title">MicroBlaze V</text>
+  <text x="731" y="249" text-anchor="middle" class="kr box-sub">Firmware · UART Protocol · ISR</text>
+  <text x="731" y="268" text-anchor="middle" class="kr tiny">Configuration · Logging</text>
+  <path d="M444 236 H612" class="dark-line"/>
+  <path d="M612 251 H444" class="dark-line"/>
+
+  <rect x="880" y="200" width="86" height="72" rx="8" fill="#FFFFFF" stroke="#315DFF" stroke-width="1.5"/>
+  <text x="923" y="229" text-anchor="middle" class="kr label">Local</text>
+  <text x="923" y="248" text-anchor="middle" class="kr label">BRAM</text>
+  <path d="M850 236 H880" class="dark-line"/>
+  <path d="M880 251 H850" class="dark-line"/>
+
+  <!-- AXI bus, represented once -->
+  <path d="M731 282 V303" class="blue-line"/>
+  <rect x="350" y="303" width="780" height="61" rx="7" fill="#F4F6FC" stroke="#315DFF" stroke-width="1.6"/>
+  <text x="740" y="329" text-anchor="middle" class="kr label" fill="#244FC6" style="fill:#244FC6">AXI4-Lite Interconnect</text>
+  <text x="740" y="351" text-anchor="middle" class="kr tiny">UARTLite · GPIO 0 · GPIO 1 · Heartbeat Monitor · Fault Manager · Safety Controller · AXI INTC</text>
+  <path d="M357 272 V303" fill="none" stroke="#315DFF" stroke-width="1.6"/>
+
+  <line x1="258" y1="386" x2="1326" y2="386" class="thin-rule"/>
+  <text x="262" y="414" class="kr section">하드웨어 안전 경로</text>
+
+  <!-- Injection inputs -->
+  <text x="259" y="450" class="kr tiny" fill="#315DFF" style="fill:#315DFF">Firmware 생성 · UART 명령으로 제어</text>
+  <rect x="270" y="466" width="142" height="52" rx="7" fill="#F2F5FF" stroke="#315DFF" stroke-width="1.5"/>
+  <text x="341" y="488" text-anchor="middle" class="kr label">AXI GPIO 1</text>
+  <text x="341" y="505" text-anchor="middle" class="kr tiny">Heartbeat 생성 / 중단</text>
+
+  <rect x="270" y="542" width="142" height="60" rx="7" fill="#F2F5FF" stroke="#315DFF" stroke-width="1.5"/>
+  <text x="341" y="565" text-anchor="middle" class="kr label">AXI GPIO 0</text>
+  <text x="341" y="583" text-anchor="middle" class="kr tiny">Error · Critical 주입</text>
+
+  <!-- Heartbeat Monitor -->
+  <rect x="472" y="438" width="214" height="194" rx="10" fill="#F0FAF9" stroke="#009FAB" stroke-width="1.8"/>
+  <text x="579" y="468" text-anchor="middle" class="kr box-title" fill="#007E88" style="fill:#007E88">Heartbeat Monitor IP</text>
+  <text x="579" y="489" text-anchor="middle" class="kr tiny">Custom IP · Member A</text>
+  <rect x="493" y="505" width="172" height="31" rx="4" fill="#FFFFFF" stroke="#9CCFD1"/>
+  <text x="579" y="526" text-anchor="middle" class="kr label">2FF Sync</text>
+  <rect x="493" y="546" width="172" height="31" rx="4" fill="#FFFFFF" stroke="#9CCFD1"/>
+  <text x="579" y="567" text-anchor="middle" class="kr label">Edge Detect</text>
+  <rect x="493" y="587" width="172" height="31" rx="4" fill="#FFFFFF" stroke="#9CCFD1"/>
+  <text x="579" y="608" text-anchor="middle" class="kr label">Counter · Timeout</text>
+
+  <path d="M412 492 H472" class="dark-line"/>
+  <text x="442" y="480" text-anchor="middle" class="kr signal mono">heartbeat_async[2:0]</text>
+
+  <!-- Fault Manager -->
+  <rect x="758" y="438" width="214" height="194" rx="10" fill="#FFF8EC" stroke="#E79A00" stroke-width="1.8"/>
+  <text x="865" y="468" text-anchor="middle" class="kr box-title" fill="#B56A00" style="fill:#B56A00">Fault Manager IP</text>
+  <text x="865" y="489" text-anchor="middle" class="kr tiny">Custom IP · Member B</text>
+  <rect x="779" y="505" width="172" height="31" rx="4" fill="#FFFFFF" stroke="#EAC67B"/>
+  <text x="865" y="526" text-anchor="middle" class="kr label">Fault 통합 · 우선순위</text>
+  <rect x="779" y="546" width="172" height="31" rx="4" fill="#FFFFFF" stroke="#EAC67B"/>
+  <text x="865" y="567" text-anchor="middle" class="kr label">Persist Count</text>
+  <rect x="779" y="587" width="172" height="31" rx="4" fill="#FFFFFF" stroke="#EAC67B"/>
+  <text x="865" y="608" text-anchor="middle" class="kr label">Level · Device · Code</text>
+
+  <path d="M686 528 H758" class="dark-line"/>
+  <text x="722" y="516" text-anchor="middle" class="kr signal mono">timeout[2:0]</text>
+  <path d="M412 560 H430 V635 H708 V552 H758" class="dark-line"/>
+  <text x="559" y="628" text-anchor="middle" class="kr signal mono">error_flag[2:0]</text>
+  <path d="M412 583 H444 V645 H730 V580 H758" class="dark-line"/>
+  <text x="586" y="659" text-anchor="middle" class="kr signal mono">critical_fault[2:0]</text>
+
+  <!-- Safety Controller -->
+  <rect x="1042" y="438" width="224" height="194" rx="10" fill="#FFF1F3" stroke="#EF4056" stroke-width="1.8"/>
+  <text x="1154" y="468" text-anchor="middle" class="kr box-title" fill="#CE2D42" style="fill:#CE2D42">Safety Controller IP</text>
+  <text x="1154" y="489" text-anchor="middle" class="kr tiny">Custom IP · Member C</text>
+  <rect x="1063" y="505" width="182" height="31" rx="4" fill="#FFFFFF" stroke="#F2A6B1"/>
+  <text x="1154" y="526" text-anchor="middle" class="kr label">4-State FSM</text>
+  <rect x="1063" y="546" width="182" height="31" rx="4" fill="#FFFFFF" stroke="#F2A6B1"/>
+  <text x="1154" y="567" text-anchor="middle" class="kr label">Recovery Count</text>
+  <rect x="1063" y="587" width="182" height="31" rx="4" fill="#FFFFFF" stroke="#F2A6B1"/>
+  <text x="1154" y="608" text-anchor="middle" class="kr label">Output Gate</text>
+
+  <!-- FM to SC signals -->
+  <path d="M972 484 H1042" class="dark-line"/>
+  <text x="1007" y="474" text-anchor="middle" class="kr signal mono">fault_level[1:0]</text>
+  <path d="M972 516 H1042" class="dark-line"/>
+  <text x="1007" y="506" text-anchor="middle" class="kr signal mono">fault_device[1:0]</text>
+  <path d="M972 548 H1042" class="dark-line"/>
+  <text x="1007" y="538" text-anchor="middle" class="kr signal mono">fault_code[7:0]</text>
+  <path d="M972 580 H1042" class="dark-line"/>
+  <text x="1007" y="570" text-anchor="middle" class="kr signal mono">fault_valid</text>
+
+  <!-- Clock and eval tick -->
+  <rect x="270" y="650" width="104" height="48" rx="6" fill="#FFFFFF" stroke="#315DFF" stroke-width="1.3"/>
+  <text x="322" y="670" text-anchor="middle" class="kr label">100 MHz</text>
+  <text x="322" y="688" text-anchor="middle" class="kr tiny">Clock</text>
+  <rect x="410" y="650" width="156" height="48" rx="6" fill="#FFF5F6" stroke="#EF4056" stroke-width="1.3"/>
+  <text x="488" y="671" text-anchor="middle" class="kr label">eval_tick Generator</text>
+  <text x="488" y="689" text-anchor="middle" class="kr tiny">1 ms 기준 Tick</text>
+  <path d="M374 674 H410" class="blue-line"/>
+  <path d="M566 674 H865 V632" class="red-line"/>
+  <path d="M865 674 H1154 V632" class="red-line"/>
+  <text x="718" y="695" text-anchor="middle" class="kr signal" fill="#EF4056" style="fill:#EF4056">eval_tick · 1 ms</text>
+
+  <!-- Interrupt path: one INTC only -->
+  <rect x="608" y="724" width="326" height="47" rx="6" fill="#F4F6FC" stroke="#8EA5E9" stroke-width="1.2"/>
+  <text x="771" y="744" text-anchor="middle" class="kr tiny">UART IRQ · In0   |   Fault IRQ · In1</text>
+  <text x="771" y="761" text-anchor="middle" class="kr tiny">Heartbeat IRQ · In2   |   Safety IRQ · In3</text>
+  <rect x="956" y="724" width="93" height="47" rx="6" fill="#EFF3FF" stroke="#315DFF" stroke-width="1.4"/>
+  <text x="1002.5" y="753" text-anchor="middle" class="kr label">xlconcat</text>
+  <rect x="1072" y="724" width="104" height="47" rx="6" fill="#EFF3FF" stroke="#315DFF" stroke-width="1.4"/>
+  <text x="1124" y="753" text-anchor="middle" class="kr label">AXI INTC</text>
+  <path d="M934 747 H956" class="blue-line"/>
+  <path d="M1049 747 H1072" class="blue-line"/>
+  <path d="M1124 724 V698 H1296 V166 H731 V188" class="blue-line"/>
+  <text x="1212" y="713" text-anchor="middle" class="kr tiny" fill="#315DFF" style="fill:#315DFF">Interrupt → MicroBlaze V</text>
+  <path d="M1130 333 H1296 V724 H1176" fill="none" stroke="#315DFF" stroke-width="1.4"/>
+  <text x="1253" y="348" text-anchor="middle" class="kr tiny" fill="#315DFF" style="fill:#315DFF">AXI 설정</text>
+
+  <!-- Current build outputs -->
+  <rect x="1372" y="318" width="194" height="390" rx="10" fill="#FFFFFF" stroke="#315DFF" stroke-width="1.7"/>
+  <text x="1469" y="352" text-anchor="middle" class="kr label" fill="#315DFF" style="fill:#315DFF">현재 빌드 출력</text>
+  <text x="1469" y="391" text-anchor="middle" class="kr box-title">LED[15:0]</text>
+  <line x1="1394" y1="407" x2="1544" y2="407" class="thin-rule"/>
+
+  <text x="1395" y="438" class="kr signal mono">LD1:0</text>
+  <text x="1454" y="438" class="kr small">System State</text>
+  <text x="1395" y="473" class="kr signal mono">LD4:2</text>
+  <text x="1454" y="473" class="kr small">Output Enable</text>
+  <text x="1395" y="508" class="kr signal mono">LD5</text>
+  <text x="1454" y="508" class="kr small">Actuator Enable</text>
+  <text x="1395" y="543" class="kr signal mono">LD6</text>
+  <text x="1454" y="543" class="kr small">Control Valid</text>
+  <text x="1395" y="578" class="kr signal mono">LD9:7</text>
+  <text x="1454" y="578" class="kr small">Alive</text>
+  <text x="1395" y="613" class="kr signal mono">LD12:10</text>
+  <text x="1454" y="613" class="kr small">Timeout</text>
+  <text x="1395" y="648" class="kr signal mono">LD14:13</text>
+  <text x="1454" y="648" class="kr small">Fault Level</text>
+  <text x="1395" y="683" class="kr signal mono">LD15</text>
+  <text x="1454" y="683" class="kr small">Fault Valid</text>
+
+  <!-- SC outputs terminate at board LED mapping -->
+  <path d="M1266 474 H1372" class="dark-line"/>
+  <text x="1319" y="464" text-anchor="middle" class="kr signal mono">system_state[1:0]</text>
+  <path d="M1266 513 H1372" class="dark-line"/>
+  <text x="1319" y="503" text-anchor="middle" class="kr signal mono">output_enable[2:0]</text>
+  <path d="M1266 552 H1372" class="dark-line"/>
+  <text x="1319" y="542" text-anchor="middle" class="kr signal mono">actuator_enable</text>
+  <path d="M1266 591 H1372" class="dark-line"/>
+  <text x="1319" y="581" text-anchor="middle" class="kr signal mono">control_valid</text>
+
+  <!-- Build I/O note -->
+  <line x1="232" y1="831" x2="1566" y2="831" class="thin-rule"/>
+  <text x="899" y="864" text-anchor="middle" class="kr small">
+    현재 Top-level I/O  ·  sys_clock  ·  reset(btnC)  ·  usb_uart  ·  led[15:0]
+  </text>
+</svg>
